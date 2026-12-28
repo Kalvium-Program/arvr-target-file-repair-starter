@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Station 2 | River Bridge</title>
+  <script src="../vendor/aframe-1.6.0.min.js"></script>
+  <script src="../vendor/mindar-image-aframe-1.2.5.prod.js"></script>
+  <link rel="stylesheet" href="../shell/panel.css">
+</head>
+<body data-card="../cards/river-bridge.png">
+  <header><h1>Station 2 | River Bridge</h1></header>
+  <main class="single">
+    <div id="stage">
+      <!-- Edit only the imageTargetSrc path on the next lines. -->
+      <a-scene id="ar-scene" embedded xr-mode-ui="enabled: false" loading-screen="enabled: false"
+        mindar-image="imageTargetSrc: ../targets/River-Bridge.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no">
+        <a-camera position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false"></a-camera>
+        <a-entity id="card-anchor" mindar-image-target="targetIndex: 0">
+          <a-entity position="0.2 0 0.2">
+            <a-cone radius-bottom="0" radius-top="0.07" height="0.16" position="0 -0.03 0" color="#e4572e"></a-cone>
+            <a-sphere radius="0.075" position="0 0.08 0" color="#e4572e"></a-sphere>
+          </a-entity>
+        </a-entity>
+        <a-entity light="type: ambient; intensity: 1.1"></a-entity>
+        <a-entity light="type: directional; intensity: 2.2" position="-1 1 2"></a-entity>
+      </a-scene>
+    </div>
+    <p id="message" role="status">Press Start.</p>
+    <div class="controls">
+      <button id="start" type="button" disabled>Start</button>
+      <button id="show-card" type="button" disabled>Show card</button>
+    </div>
+    <div class="facts">
+      <p><strong>Target path in this page:</strong> <code id="path"></code></p>
+      <p><strong>MindAR events:</strong> <code id="log">none yet</code></p>
+    </div>
+    <p class="note">Real MindAR runs on a prepared picture of the card. This page does not test a real camera or print.</p>
+  </main>
+  <script src="../shell/test-panel.js"></script>
+</body>
+</html>
